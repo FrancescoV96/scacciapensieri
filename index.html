@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scacciapensieri prenotazioni</title>
+<meta name="claude:search" content="Sito di prenotazione posti della compagnia teatrale Scacciapensieri. Si scelgono le poltrone sulla mappa della platea, si bloccano e si invia la richiesta su WhatsApp; un'area gestione conferma o rifiuta. Stile teatro classico, sipario rosso e oro.">
+<meta name="description" content="Scegli il tuo posto a teatro e prenota su WhatsApp con la compagnia Scacciapensieri.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>Versione demo con dati di esempio: le prenotazioni restano su questo dispositivo. <a href="#gestione">Apri la gestione</a></p>
+
+<div id="sito">
+<header class="scena">
+<svg aria-hidden="true" viewBox="0 0 1280 660" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+    <defs>
+      <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf9a" stop-opacity=".5"></stop><stop offset="1" stop-color="#ffb867" stop-opacity=".12"></stop></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a040a"></stop><stop offset="1" stop-color="#5a101c"></stop></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2a14"></stop><stop offset="1" stop-color="#a55b28"></stop></linearGradient>
+    </defs>
+    <rect width="1280" height="540" fill="url(#wall)"></rect>
+    <rect y="530" width="1280" height="130" fill="url(#floor)"></rect>
+    <g stroke="#3b180b" stroke-width="2"><path d="M640 530V660M600 530 560 660M680 530 720 660M560 530 480 660M720 530 800 660M520 530 400 660M760 530 880 660M480 530 320 660M800 530 960 660M440 530 240 660M840 530 1040 660M400 530 160 660M880 530 1120 660M360 530 80 660M920 530 1200 660M320 530 0 660M960 530 1280 660M240 530-160 660M1040 530 1440 660"></path></g>
+    <path d="M610 0H670L960 590H320Z" fill="url(#beam)"></path>
+    <ellipse cx="640" cy="590" rx="330" ry="44" fill="#ffd48a" opacity=".55"></ellipse>
+  </svg>
+
+  <svg aria-hidden="true" viewBox="0 0 300 660" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; width: 25%; min-width: 96px; height: 100%">
+    <defs>
+      <linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#5a0713"></stop><stop offset=".45" stop-color="#c01f33"></stop><stop offset="1" stop-color="#6b0a18"></stop></linearGradient>
+      <g id="drape" stroke="#3d040c" stroke-width="2">
+        <path fill="url(#fold)" d="M258 0C258 240 84 300 84 430C84 500 120 560 120 660H142C142 560 98 500 98 430C98 300 300 240 300 0Z"></path>
+        <path fill="url(#fold)" d="M215 0C215 240 70 300 70 430C70 500 100 560 100 660H120C120 560 84 500 84 430C84 300 258 240 258 0Z"></path>
+        <path fill="url(#fold)" d="M172 0C172 240 56 300 56 430C56 500 80 560 80 660H100C100 560 70 500 70 430C70 300 215 240 215 0Z"></path>
+        <path fill="url(#fold)" d="M129 0C129 240 42 300 42 430C42 500 60 560 60 660H80C80 560 56 500 56 430C56 300 172 240 172 0Z"></path>
+        <path fill="url(#fold)" d="M86 0C86 240 28 300 28 430C28 500 40 560 40 660H60C60 560 42 500 42 430C42 300 129 240 129 0Z"></path>
+        <path fill="url(#fold)" d="M43 0C43 240 14 300 14 430C14 500 20 560 20 660H40C40 560 28 500 28 430C28 300 86 240 86 0Z"></path>
+        <path fill="url(#fold)" d="M0 0V660H20C20 560 14 500 14 430C14 300 43 240 43 0Z"></path>
+        <path fill="none" stroke="#8a5a1c" stroke-width="20" d="M-6 412Q50 448 104 424"></path>
+        <path fill="none" stroke="#e9b95a" stroke-width="12" d="M-6 409Q50 445 104 421"></path>
+        <path fill="#e9b95a" stroke="#8a5a1c" d="M88 428H108L116 500H80Z"></path>
+      </g>
+    </defs>
+    <use href="#drape"></use>
+  </svg>
+  <svg aria-hidden="true" viewBox="0 0 300 660" preserveAspectRatio="none" style="position: absolute; right: 0; top: 0; width: 25%; min-width: 96px; height: 100%; transform: scaleX(-1)"><use href="#drape"></use></svg>
+
+  <svg aria-hidden="true" viewBox="0 0 1280 130" preserveAspectRatio="none" style="position: absolute; left: 0; top: 0; width: 100%; height: 118px">
+    <defs>
+      <linearGradient id="swag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b0a18"></stop><stop offset=".6" stop-color="#c4243a"></stop><stop offset="1" stop-color="#7d0e1d"></stop></linearGradient>
+      <g id="sw"><path d="M0 0H256V34Q128 200 0 34Z" fill="url(#swag)"></path><path d="M12 0Q128 130 244 0M4 14Q128 165 252 14M50 0Q128 80 206 0" fill="none" stroke="#4d0510" stroke-width="4"></path><path d="M0 34Q128 200 256 34" fill="none" stroke="#e9b95a" stroke-width="9"></path></g>
+    </defs>
+    <use href="#sw"></use><use href="#sw" x="256"></use><use href="#sw" x="512"></use><use href="#sw" x="768"></use><use href="#sw" x="1024"></use>
+  </svg>
+
+  <div class="titolo">
+<svg aria-hidden="true" width="62" height="92" viewBox="0 0 62 92" fill="none" stroke="#f0c56c" stroke-linecap="round"><path d="M23 6V40C6 46 4 60 8 70C14 88 48 88 54 70C58 60 56 46 39 40V6" stroke-width="7"></path><path d="M31 84V8Q31 2 40 2" stroke-width="3"></path></svg>
+<h1>Scacciapensieri</h1>
+<p>Compagnia teatrale</p>
+<h2 data-t="titolo"></h2>
+<p data-t="dove"></p>
+<a class="cta" href="#posti">Scegli la tua poltrona</a>
+</div>
+</header>
+
+<main class="sala" id="posti"><div class="wrap">
+<section class="mappa">
+<h2>Scegli i posti in platea</h2>
+<div class="legenda"><span><i class="libero"></i>Libero</span><span><i class="scelto"></i>Scelto da te</span><span><i class="attesa"></i>In attesa</span><span><i class="confermata"></i>Occupato</span></div>
+<p id="chiuse" role="status" hidden>Le prenotazioni non sono aperte in questo momento.</p>
+<p id="stato" role="status" hidden>Mappa non disponibile al momento. Riprova tra poco.</p>
+<div class="scorri" id="scorri"><div class="platea" id="platea"><div class="palco">Palco</div></div></div>
+</section>
+
+<aside class="biglietto">
+<form id="modulo">
+<h2>La tua richiesta</h2>
+<p><span data-t="titolo"></span><br><span data-t="quando"></span></p>
+<div class="riga"></div>
+<p id="conta" aria-live="polite"></p>
+<div class="chips" id="chips"></div>
+<label for="nome">Nome e cognome<input id="nome" autocomplete="name" maxlength="80"></label>
+<p class="errore" id="errore" role="alert" hidden></p>
+<button class="primario" id="invia" disabled>Scegli un posto</button>
+<p class="nota">Usiamo i tuoi dati solo per la prenotazione. <a href="#privacy">Leggi l'informativa privacy</a></p>
+</form>
+<div id="fatto" tabindex="-1" hidden>
+<h2>Posti bloccati</h2>
+<p class="grande" id="presi"></p>
+<p>Codice richiesta: <b id="codice"></b></p>
+<p>Ora invia il messaggio su WhatsApp. I posti restano in attesa finché la compagnia non conferma.</p>
+<a class="primario" id="wa" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+<button class="secondario" type="button" id="altra">Nuova richiesta</button>
+</div>
+</aside>
+</div></main>
+
+<section class="passi"><div class="wrap">
+<div><h3>Scegli</h3><p>Tocca sulla mappa una o più poltrone libere, fino a 10.</p></div>
+<div><h3>Invia</h3><p>WhatsApp si apre con il messaggio già scritto.</p></div>
+<div><h3>Attendi la conferma</h3><p>La compagnia ti risponde in chat e il posto è tuo.</p></div>
+</div></section>
+<footer><div class="wrap"><span>Scacciapensieri</span><span data-t="luogo"></span><a href="#privacy">Privacy</a><a href="#gestione">Area compagnia</a></div></footer>
+</div>
+
+<div id="gestione" class="gest" hidden>
+<header><div class="wrap stretto"><h1>Richieste</h1><p><span data-t="titolo"></span>, <span data-t="quando"></span></p>
+<div class="numeri" id="numeri" hidden><div><b id="nLiberi"></b>liberi</div><div><b id="nAttesa"></b>in attesa</div><div><b id="nConf"></b>confermati</div></div></div></header>
+<div class="wrap stretto corpo">
+<p class="errore" id="avviso" role="alert" hidden></p>
+<form id="login"><div id="campi"><label for="email">Email<input id="email" type="email" autocomplete="username"></label><br><label for="password">Password<input id="password" type="password" autocomplete="current-password"></label></div><button class="primario" id="entra">Entra</button><a href="#posti">Torna al sito</a></form>
+<div id="pannello" hidden>
+<form class="datario" id="datario"><label for="giorno">Data dello spettacolo<input id="giorno" type="date" required></label><button class="secondario">Salva data</button></form>
+<p class="nota" id="scadenza" style="margin-bottom:18px"></p>
+<div class="stati"><button type="button" data-f="attesa">In attesa</button><button type="button" data-f="confermata">Confermate</button><button type="button" data-f="rifiutata">Rifiutate</button></div>
+<div id="elenco"></div>
+<div class="fine"><a class="secondario" href="#posti">Vai alla mappa</a><button class="secondario" type="button" id="esci">Esci</button><button class="secondario" type="button" id="svuota">Nuovo spettacolo</button></div>
+<div id="conferma" hidden><p style="margin-top:18px">Cancello tutte le richieste, libero la platea e chiudo le prenotazioni finché non imposti la nuova data? Non si può annullare.</p><div class="due"><button class="primario" type="button" id="si">Cancella tutto</button><button class="secondario" type="button" id="no">Annulla</button></div></div>
+</div>
+</div>
+</div>
+<div id="privacy" class="gest" hidden>
+<header><div class="wrap stretto"><h1>Informativa privacy</h1><p>Articolo 13 del Regolamento (UE) 2016/679. Aggiornata al 26 dicembre 2026</p></div></header>
+<div class="wrap stretto corpo testo">
+<h2>Chi tratta i tuoi dati</h2>
+<p><span id="titolare"></span>, per la compagnia teatrale Scacciapensieri. Per qualsiasi richiesta scrivi a <span id="mailPrivacy"></span>.</p>
+<h2>Quali dati</h2>
+<ul><li>Nome e cognome, posti scelti, codice, stato e data della richiesta.</li><li>Numero di telefono, profilo e messaggi, se ci scrivi su WhatsApp.</li><li>Dati tecnici di navigazione, come l'indirizzo IP, registrati dai fornitori del sito.</li></ul>
+<h2>Perché e su quale base</h2>
+<p>Usiamo i dati solo per ricevere, confermare e gestire la prenotazione che ci chiedi (articolo 6, paragrafo 1, lettera b). I dati tecnici servono al funzionamento e alla sicurezza del sito, nostro legittimo interesse (lettera f).</p>
+<p>Non li usiamo per pubblicità e non prendiamo decisioni automatizzate. Senza il nome non possiamo registrare la prenotazione.</p>
+<h2>Chi li riceve</h2>
+<ul><li>Le persone della compagnia che gestiscono le prenotazioni.</li><li>Supabase, che ospita il database.</li><li>GitHub, che ospita il sito e registra l'indirizzo IP dei visitatori.</li><li>WhatsApp, quando invii il messaggio, secondo la propria informativa.</li></ul>
+<p>Non pubblichiamo i nomi: la mappa mostra solo i posti. Questi fornitori possono trattare dati anche fuori dall'Unione europea, con le garanzie previste dai loro accordi e dal Regolamento.</p>
+<h2>Per quanto tempo</h2>
+<p>Cancelliamo le richieste dal database trascorsi 30 giorni dallo spettacolo. Entro lo stesso termine cancelliamo le chat WhatsApp relative alla prenotazione. I dati tecnici seguono i tempi dei fornitori.</p>
+<h2>I tuoi diritti</h2>
+<p>Puoi chiederci di accedere ai dati, correggerli, cancellarli, limitarne l'uso o riceverli in formato leggibile, e puoi opporti ai trattamenti basati sul legittimo interesse. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+<h2>Cookie</h2>
+<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Il browser conserva solo i dati tecnici per l'accesso della compagnia o per la demo.</p>
+<div class="fine"><a class="secondario" href="#posti">Torna alla prenotazione</a></div>
+</div>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
