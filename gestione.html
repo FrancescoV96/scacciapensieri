@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gestione prenotazioni Scacciapensieri</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>Versione demo con dati di esempio: qui si entra senza password. <a href="./">Vai al sito del pubblico</a></p>
+<div id="gestione" class="gest">
+<header><div class="wrap stretto"><h1>Gestione prenotazioni</h1><p><span data-t="titolo"></span>, <span data-t="quando"></span></p>
+<div class="numeri" id="numeri" hidden><div><b id="nLiberi"></b>liberi</div><div><b id="nAttesa"></b>in attesa</div><div><b id="nConf"></b>confermati</div></div></div></header>
+<div class="wrap stretto corpo">
+<p class="errore" id="avviso" role="alert" hidden></p>
+<form id="login"><div id="campi"><label for="email">Email<input id="email" type="email" autocomplete="username"></label><br><label for="password">Password<input id="password" type="password" autocomplete="current-password"></label></div><button class="primario" id="entra">Entra</button><a href="./">Vai al sito del pubblico</a></form>
+<div id="pannello" hidden>
+<form class="datario" id="datario"><label for="giorno">Data dello spettacolo<input id="giorno" type="date" required></label><button class="secondario">Salva data</button></form>
+<p class="nota" id="scadenza" style="margin-bottom:18px"></p>
+<div class="stati"><button type="button" data-f="attesa">In attesa</button><button type="button" data-f="confermata">Confermate</button><button type="button" data-f="rifiutata">Rifiutate</button></div>
+<div id="elenco"></div>
+<div class="fine"><a class="secondario" href="./#posti">Vedi il sito del pubblico</a><button class="secondario" type="button" id="esci">Esci</button><button class="secondario" type="button" id="svuota">Nuovo spettacolo</button></div>
+<div id="conferma" hidden><p style="margin-top:18px">Cancello tutte le richieste, libero la platea e chiudo le prenotazioni finché non imposti la nuova data? Non si può annullare.</p><div class="due"><button class="primario" type="button" id="si">Cancella tutto</button><button class="secondario" type="button" id="no">Annulla</button></div></div>
+</div>
+</div>
+</div>
+<script src="config.js"></script>
+<script src="comune.js"></script>
+<script src="gestione.js"></script>
+</body>
+</html>

@@ -5,7 +5,9 @@ Sito statico per GitHub Pages, con database Supabase.
 | File | A cosa serve |
 |---|---|
 | `config.js` | Numero WhatsApp, spettacolo, chiavi. È il solo file da modificare |
-| `index.html`, `style.css`, `app.js` | Il sito |
+| `index.html`, `sito.js` | Sito del pubblico |
+| `gestione.html`, `gestione.js` | Pagina di chi approva |
+| `comune.js`, `style.css` | Parti condivise |
 | `*.woff2`, `LICENZA-FONT.txt` | Caratteri ospitati sul sito, senza chiamate a Google |
 | `database.sql` | Da eseguire una volta in Supabase. Non caricarlo con la tua email reale |
 
@@ -26,7 +28,7 @@ Con le chiavi vuote il sito gira in versione demo: ogni dispositivo vede solo le
 ## Privacy
 Ogni notte il database elimina nomi e richieste se sono passati più di 30 giorni dallo spettacolo. Con il progetto in pausa la pulizia non parte: usa "Nuovo spettacolo" per cancellare subito. Le chat WhatsApp vanno cancellate a mano.
 
-L'area compagnia è all'indirizzo del sito seguito da `#gestione`.
+La pagina di chi approva è `gestione.html`.
 
 ## Nuovo spettacolo
 In gestione premi "Nuovo spettacolo", aggiorna `config.js`, poi salva la nuova data in gestione.

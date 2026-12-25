@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scacciapensieri prenotazioni</title>
-<meta name="claude:search" content="Sito di prenotazione posti della compagnia teatrale Scacciapensieri. Si scelgono le poltrone sulla mappa della platea, si bloccano e si invia la richiesta su WhatsApp; un'area gestione conferma o rifiuta. Stile teatro classico, sipario rosso e oro.">
+<meta name="claude:search" content="Sito di prenotazione posti della compagnia teatrale Scacciapensieri. Si scelgono le poltrone sulla mappa della platea, si bloccano e si invia la richiesta su WhatsApp. Stile teatro classico, sipario rosso e oro.">
 <meta name="description" content="Scegli il tuo posto a teatro e prenota su WhatsApp con la compagnia Scacciapensieri.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<p class="demo" id="demo" hidden>Versione demo con dati di esempio: le prenotazioni restano su questo dispositivo. <a href="#gestione">Apri la gestione</a></p>
+<p class="demo" id="demo" hidden>Versione demo con dati di esempio: le prenotazioni restano su questo dispositivo. <a href="gestione.html">Vai alla pagina di chi approva</a></p>
 
 <div id="sito">
 <header class="scena">
@@ -101,25 +101,9 @@
 <div><h3>Invia</h3><p>WhatsApp si apre con il messaggio già scritto.</p></div>
 <div><h3>Attendi la conferma</h3><p>La compagnia ti risponde in chat e il posto è tuo.</p></div>
 </div></section>
-<footer><div class="wrap"><span>Scacciapensieri</span><span data-t="luogo"></span><a href="#privacy">Privacy</a><a href="#gestione">Area compagnia</a></div></footer>
+<footer><div class="wrap"><span>Scacciapensieri</span><span data-t="luogo"></span><a href="#privacy">Privacy</a></div></footer>
 </div>
 
-<div id="gestione" class="gest" hidden>
-<header><div class="wrap stretto"><h1>Richieste</h1><p><span data-t="titolo"></span>, <span data-t="quando"></span></p>
-<div class="numeri" id="numeri" hidden><div><b id="nLiberi"></b>liberi</div><div><b id="nAttesa"></b>in attesa</div><div><b id="nConf"></b>confermati</div></div></div></header>
-<div class="wrap stretto corpo">
-<p class="errore" id="avviso" role="alert" hidden></p>
-<form id="login"><div id="campi"><label for="email">Email<input id="email" type="email" autocomplete="username"></label><br><label for="password">Password<input id="password" type="password" autocomplete="current-password"></label></div><button class="primario" id="entra">Entra</button><a href="#posti">Torna al sito</a></form>
-<div id="pannello" hidden>
-<form class="datario" id="datario"><label for="giorno">Data dello spettacolo<input id="giorno" type="date" required></label><button class="secondario">Salva data</button></form>
-<p class="nota" id="scadenza" style="margin-bottom:18px"></p>
-<div class="stati"><button type="button" data-f="attesa">In attesa</button><button type="button" data-f="confermata">Confermate</button><button type="button" data-f="rifiutata">Rifiutate</button></div>
-<div id="elenco"></div>
-<div class="fine"><a class="secondario" href="#posti">Vai alla mappa</a><button class="secondario" type="button" id="esci">Esci</button><button class="secondario" type="button" id="svuota">Nuovo spettacolo</button></div>
-<div id="conferma" hidden><p style="margin-top:18px">Cancello tutte le richieste, libero la platea e chiudo le prenotazioni finché non imposti la nuova data? Non si può annullare.</p><div class="due"><button class="primario" type="button" id="si">Cancella tutto</button><button class="secondario" type="button" id="no">Annulla</button></div></div>
-</div>
-</div>
-</div>
 <div id="privacy" class="gest" hidden>
 <header><div class="wrap stretto"><h1>Informativa privacy</h1><p>Articolo 13 del Regolamento (UE) 2016/679. Aggiornata al 26 dicembre 2026</p></div></header>
 <div class="wrap stretto corpo testo">
@@ -143,6 +127,7 @@
 </div>
 </div>
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="comune.js"></script>
+<script src="sito.js"></script>
 </body>
 </html>
