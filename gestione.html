@@ -4,29 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Gestione prenotazioni Scacciapensieri</title>
-<link rel="stylesheet" href="style.css">
+<title>Approva le prenotazioni, Scacciapensieri</title>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<p class="demo" id="demo" hidden>Versione demo con dati di esempio: qui si entra senza password. <a href="./">Vai al sito del pubblico</a></p>
-<div id="gestione" class="gest">
-<header><div class="wrap stretto"><h1>Gestione prenotazioni</h1><p><span data-t="titolo"></span>, <span data-t="quando"></span></p>
+<div class="gest">
+<header><div class="wrap stretto"><h1>Approva le prenotazioni</h1><p id="sotto"></p>
 <div class="numeri" id="numeri" hidden><div><b id="nLiberi"></b>liberi</div><div><b id="nAttesa"></b>in attesa</div><div><b id="nConf"></b>confermati</div></div></div></header>
 <div class="wrap stretto corpo">
 <p class="errore" id="avviso" role="alert" hidden></p>
-<form id="login"><div id="campi"><label for="email">Email<input id="email" type="email" autocomplete="username"></label><br><label for="password">Password<input id="password" type="password" autocomplete="current-password"></label></div><button class="primario" id="entra">Entra</button><a href="./">Vai al sito del pubblico</a></form>
+<form id="login" hidden><label for="email">Email<input id="email" name="email" type="email" autocomplete="username" required></label><label for="password">Password<input id="password" name="password" type="password" autocomplete="current-password" required></label><button class="primario">Entra</button></form>
 <div id="pannello" hidden>
-<form class="datario" id="datario"><label for="giorno">Data dello spettacolo<input id="giorno" type="date" required></label><button class="secondario">Salva data</button></form>
-<p class="nota" id="scadenza" style="margin-bottom:18px"></p>
-<div class="stati"><button type="button" data-f="attesa">In attesa</button><button type="button" data-f="confermata">Confermate</button><button type="button" data-f="rifiutata">Rifiutate</button></div>
+<div class="stati"><button type="button" data-f="attesa">Da approvare</button><button type="button" data-f="confermata">Confermate</button><button type="button" data-f="rifiutata">Rifiutate</button></div>
 <div id="elenco"></div>
-<div class="fine"><a class="secondario" href="./#posti">Vedi il sito del pubblico</a><button class="secondario" type="button" id="esci">Esci</button><button class="secondario" type="button" id="svuota">Nuovo spettacolo</button></div>
-<div id="conferma" hidden><p style="margin-top:18px">Cancello tutte le richieste, libero la platea e chiudo le prenotazioni finché non imposti la nuova data? Non si può annullare.</p><div class="due"><button class="primario" type="button" id="si">Cancella tutto</button><button class="secondario" type="button" id="no">Annulla</button></div></div>
+<details id="dettagli"><summary>Dati dello spettacolo</summary>
+<form id="spettacolo"><label for="titolo">Titolo<input id="titolo" name="titolo" type="text" required></label><div class="due"><label for="giorno">Data<input id="giorno" name="giorno" type="date" required></label><label for="ora">Ora<input id="ora" name="ora" type="time" required></label></div><label for="teatro">Teatro<input id="teatro" name="teatro" type="text" required></label><label for="indirizzo">Indirizzo<input id="indirizzo" name="indirizzo" type="text" ></label><label for="prezzo">Prezzo a posto in euro (vuoto se non vuoi mostrarlo)<input id="prezzo" name="prezzo" type="number" min="0" step="0.5" inputmode="decimal"></label><label for="whatsapp">Numero WhatsApp che riceve le richieste<input id="whatsapp" name="whatsapp" type="tel" required></label><label for="titolare">Responsabile dei dati (compare nella privacy)<input id="titolare" name="titolare" type="text" required></label><label for="emailPrivacy">Email per la privacy (compare nella privacy)<input id="emailPrivacy" name="emailPrivacy" type="email" required></label><button class="primario">Salva e apri le prenotazioni</button>
+<p class="nota" id="scadenza"></p></form></details>
+<div class="fine"><button class="secondario" type="button" id="svuota">Nuovo spettacolo</button><button class="secondario" type="button" id="esci">Esci</button></div>
+<div id="conferma" hidden><p>Cancello tutte le prenotazioni e chiudo il sito finché non salvi i nuovi dati? Non si può annullare.</p><div class="due"><button class="primario" type="button" id="si">Cancella tutto</button><button class="secondario" type="button" id="no">Annulla</button></div></div>
 </div>
 </div>
 </div>
-<script src="config.js"></script>
-<script src="comune.js"></script>
-<script src="gestione.js"></script>
+<script src="config.js?v=3"></script>
+<script src="comune.js?v=3"></script>
+<script src="gestione.js?v=3"></script>
 </body>
 </html>

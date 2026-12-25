@@ -1,5 +1,5 @@
 {
-/* ---------- Mappa ---------- */
+let info = null;
 let occupati = {}, scelti = [], invio = false, pronta = false;
 const bottoni = {};
 for (const f of FILE) {
@@ -13,73 +13,71 @@ for (const f of FILE) {
   const fine = crea('b', f); fine.setAttribute('aria-hidden', 'true');
   riga.append(crea('b', f), box, fine); $('platea').append(riga);
 }
-const errore = (t) => { $('errore').textContent = t || ''; $('errore').hidden = !t; };
-const tocca = (id) => {
-  if (invio) return;
-  if (scelti.includes(id)) scelti = scelti.filter((x) => x !== id);
-  else if (scelti.length >= MAX) return errore(`Puoi scegliere al massimo ${MAX} posti per richiesta.`);
-  else scelti = ordina([...scelti, id]);
-  errore(''); mostraModulo(true); disegna();
-};
+
 const PAROLE = { libero: 'libero', scelto: 'scelto', attesa: 'in attesa', confermata: 'occupato' };
+const errore = (t) => { $('errore').textContent = t || ''; $('errore').hidden = !t; };
+const stato = (t) => { $('stato').textContent = t || ''; $('stato').hidden = !t; };
+const euro = (n) => n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
 const disegna = () => {
   for (const id in bottoni) {
     const s = occupati[id] || (scelti.includes(id) ? 'scelto' : 'libero'), b = bottoni[id];
     b.className = 'posto ' + s; b.disabled = !pronta || !!occupati[id];
     b.setAttribute('aria-pressed', s === 'scelto'); b.setAttribute('aria-label', `Fila ${id[0]}, posto ${id.slice(1)}, ${PAROLE[s]}`);
   }
-  const n = scelti.length;
-  $('conta').textContent = n ? (n === 1 ? '1 posto scelto' : `${n} posti scelti`) + (C.prezzo ? `, totale ${(n * C.prezzo).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' })}` : '') : 'Tocca una poltrona libera sulla mappa.';
-  $('chips').replaceChildren(...scelti.map((id) => { const b = crea('button', id + ' ×'); b.type = 'button'; b.setAttribute('aria-label', 'Togli il posto ' + id); b.onclick = () => tocca(id); return b; }));
-  const nome = $('nome').value.trim().length > 1;
-  $('invia').disabled = invio || !pronta || !n || !nome;
-  $('invia').textContent = invio ? 'Blocco i posti...' : !pronta ? 'Prenotazioni chiuse' : !n ? 'Scegli un posto' : !nome ? 'Scrivi il tuo nome' : 'Prenota e invia su WhatsApp';
+  const n = scelti.length, tot = info?.prezzo ? euro(n * info.prezzo) : '';
+  $('barra').hidden = !n;
+  $('conta').textContent = (n === 1 ? '1 posto' : n + ' posti') + (tot ? ', ' + tot : '');
+  $('elencoPosti').textContent = $('riepilogo').textContent = scelti.join(', ');
+  $('totale').textContent = tot && 'Totale ' + tot; $('totale').hidden = !tot;
+};
+const tocca = (id) => {
+  if (scelti.includes(id)) scelti = scelti.filter((x) => x !== id);
+  else if (scelti.length >= MAX) return stato(`Puoi scegliere al massimo ${MAX} posti.`);
+  else scelti = ordina([...scelti, id]);
+  stato(''); disegna();
 };
 const aggiorna = async () => {
   try {
-    const [m, aperte] = await Promise.all([dati.mappa(), dati.aperte()]);
-    occupati = Object.fromEntries(m.map((p) => [p.posto, p.stato]));
-    pronta = aperte; $('chiuse').hidden = aperte; $('stato').hidden = true;
+    const [i, m] = await Promise.all([dati.info(), dati.mappa()]);
+    info = i; pronta = i.aperte; occupati = Object.fromEntries(m.map((p) => [p.posto, p.stato]));
+    $('titolo').textContent = i.titolo || ''; $('dove').textContent = [quando(i), i.teatro, i.indirizzo].filter(Boolean).join(', ');
+    $('titolare').textContent = i.titolare || 'La compagnia'; $('mailPrivacy').textContent = i.emailPrivacy || '';
     const persi = invio ? [] : scelti.filter((id) => occupati[id]);
-    if (persi.length) { scelti = scelti.filter((id) => !occupati[id]); errore(`Appena presi da altri: ${persi.join(', ')}. Scegline altri.`); }
-  } catch { $('stato').hidden = false; }
+    scelti = pronta ? scelti.filter((id) => invio || !occupati[id]) : [];
+    if (!pronta) stato('Le prenotazioni non sono ancora aperte.');
+    else if (persi.length) { const t = `Appena presi da altri: ${persi.join(', ')}. Scegline altri.`; stato(t); if (!scelti.length) $('finestra').close(); }
+    else if (/^(Carico|Le pren|Non riesco)/.test($('stato').textContent)) stato('');
+  } catch (e) { pronta = false; stato(e.message === 'NON_COLLEGATO' ? 'Le prenotazioni non sono ancora aperte.' : 'Non riesco a caricare i posti. Riprovo tra poco.'); }
   disegna();
 };
-const mostraModulo = (si) => { $('modulo').hidden = !si; $('fatto').hidden = si; };
-
-$('nome').oninput = disegna;
+const modulo = (si) => { $('modulo').hidden = !si; $('fatto').hidden = si; };
+$('continua').onclick = () => { modulo(true); errore(''); $('finestra').showModal(); };
+$('indietro').onclick = $('chiudi').onclick = () => $('finestra').close();
+$('linkPrivacy').onclick = () => $('finestra').close();
 $('modulo').onsubmit = async (e) => {
   e.preventDefault();
-  if (invio || $('invia').disabled) return;
-  const nome = $('nome').value.trim(), posti = [...scelti];
-  invio = true; errore(''); disegna();
+  if (invio) return;
+  const nome = $('nome').value.trim(), tel = numero($('telefono').value), posti = [...scelti];
+  if (nome.length < 2) return errore('Scrivi nome e cognome.');
+  if (tel.length < 10 || tel.length > 15) return errore('Controlla il numero di telefono.');
+  invio = true; errore(''); $('invia').disabled = true; $('invia').textContent = 'Blocco i posti...';
   try {
-    const codice = await dati.prenota(nome, posti);
-    const testo = `Ciao Scacciapensieri! Vorrei prenotare per "${titolo}", ${quando}.\nPosti: ${posti.join(', ')}\nNome: ${nome}\nCodice richiesta: ${codice}`;
-    const link = `https://wa.me/${String(C.whatsapp).replace(/\D/g, '')}?text=${encodeURIComponent(testo)}`;
-    scelti = []; $('presi').textContent = posti.join(', '); $('codice').textContent = codice; $('wa').href = link;
-    mostraModulo(false); $('fatto').focus();
-    if (!DEMO) location.href = link;
+    const codice = await dati.prenota(nome, tel, posti);
+    const link = waLink(info.whatsapp, `Ciao Scacciapensieri! Vorrei prenotare per "${info.titolo}", ${quando(info)}.\nPosti: ${posti.join(', ')}\nNome: ${nome}\nCodice: ${codice}`);
+    $('presi').textContent = posti.join(', '); $('wa').href = link; scelti = [];
+    modulo(false); location.href = link;
   } catch (x) {
-    errore({ POSTI_OCCUPATI: 'Qualcuno ha appena preso uno di questi posti. Controlla la mappa e riprova.', NON_APERTE: 'Le prenotazioni non sono aperte in questo momento.' }[x.message] || 'Richiesta non inviata: controlla la connessione e riprova.');
+    errore({ POSTI_OCCUPATI: 'Uno di questi posti è stato appena preso. Premi "Cambia posti" e scegline un altro.', NON_APERTE: 'Le prenotazioni sono chiuse.', TELEFONO_NON_VALIDO: 'Controlla il numero di telefono.' }[x.message] || 'Richiesta non inviata. Controlla la connessione e riprova.');
+    if (x.message === 'POSTI_OCCUPATI') { try { occupati = Object.fromEntries((await dati.mappa()).map((p) => [p.posto, p.stato])); } catch {} scelti = scelti.filter((id) => !occupati[id]); disegna(); $('riepilogo').textContent = posti.join(', '); }
   }
-  invio = false; await aggiorna();
+  invio = false; $('invia').disabled = false; $('invia').textContent = 'Prenota e invia su WhatsApp';
+  if (!$('fatto').hidden) aggiorna();
 };
-$('altra').onclick = () => { mostraModulo(true); disegna(); };
-
-/* ---------- Avvio ---------- */
-$('titolare').textContent = C.titolare || '[Nome del responsabile, da completare]';
-$('mailPrivacy').textContent = C.emailPrivacy || '[email da completare]';
 const naviga = () => {
-  if (location.hash === '#gestione') return location.replace('gestione.html');
   const p = location.hash === '#privacy';
-  $('sito').hidden = p; $('privacy').hidden = !p;
-  if (p) return scrollTo(0, 0);
-  aggiorna();
-  if (location.hash === '#posti') $('posti').scrollIntoView();
+  $('sito').hidden = p; $('privacy').hidden = !p; scrollTo(0, 0);
 };
 addEventListener('hashchange', naviga);
-naviga();
-const sc = $('scorri'); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
-if (!DEMO) setInterval(() => { if (!document.hidden && !invio) aggiorna(); }, 15000);
+naviga(); disegna(); aggiorna();
+setInterval(() => { if (!document.hidden && !invio && !$('finestra').open) aggiorna(); }, 15000);
 }

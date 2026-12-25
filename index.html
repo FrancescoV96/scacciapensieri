@@ -3,14 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scacciapensieri prenotazioni</title>
-<meta name="claude:search" content="Sito di prenotazione posti della compagnia teatrale Scacciapensieri. Si scelgono le poltrone sulla mappa della platea, si bloccano e si invia la richiesta su WhatsApp. Stile teatro classico, sipario rosso e oro.">
-<meta name="description" content="Scegli il tuo posto a teatro e prenota su WhatsApp con la compagnia Scacciapensieri.">
-<link rel="stylesheet" href="style.css">
+<title>Scacciapensieri, prenota il tuo posto</title>
+<meta name="description" content="Scegli il tuo posto a teatro e prenota con la compagnia Scacciapensieri.">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<p class="demo" id="demo" hidden>Versione demo con dati di esempio: le prenotazioni restano su questo dispositivo. <a href="gestione.html">Vai alla pagina di chi approva</a></p>
-
 <div id="sito">
 <header class="scena">
 <svg aria-hidden="true" viewBox="0 0 1280 660" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
@@ -56,53 +53,42 @@
 
   <div class="titolo">
 <svg aria-hidden="true" width="62" height="92" viewBox="0 0 62 92" fill="none" stroke="#f0c56c" stroke-linecap="round"><path d="M23 6V40C6 46 4 60 8 70C14 88 48 88 54 70C58 60 56 46 39 40V6" stroke-width="7"></path><path d="M31 84V8Q31 2 40 2" stroke-width="3"></path></svg>
-<h1>Scacciapensieri</h1>
 <p>Compagnia teatrale</p>
-<h2 data-t="titolo"></h2>
-<p data-t="dove"></p>
-<a class="cta" href="#posti">Scegli la tua poltrona</a>
+<h1>Scacciapensieri</h1>
+<h2 id="titolo"></h2>
+<p id="dove"></p>
 </div>
 </header>
+<main class="sala">
+<h2>Tocca i posti che vuoi</h2>
+<p id="stato" role="status">Carico i posti...</p>
+<div class="legenda"><span><i class="libero"></i>Libero</span><span><i class="scelto"></i>Scelto</span><span><i class="attesa"></i>In attesa</span><span><i class="confermata"></i>Occupato</span></div>
+<div class="platea" id="platea"><div class="palco">Palco</div></div>
+</main>
+<footer><a href="#privacy">Informativa privacy</a></footer>
+<div class="barra" id="barra" hidden><div><b id="conta"></b><span id="elencoPosti"></span></div><button class="primario" type="button" id="continua">Continua</button></div>
+</div>
 
-<main class="sala" id="posti"><div class="wrap">
-<section class="mappa">
-<h2>Scegli i posti in platea</h2>
-<div class="legenda"><span><i class="libero"></i>Libero</span><span><i class="scelto"></i>Scelto da te</span><span><i class="attesa"></i>In attesa</span><span><i class="confermata"></i>Occupato</span></div>
-<p id="chiuse" role="status" hidden>Le prenotazioni non sono aperte in questo momento.</p>
-<p id="stato" role="status" hidden>Mappa non disponibile al momento. Riprova tra poco.</p>
-<div class="scorri" id="scorri"><div class="platea" id="platea"><div class="palco">Palco</div></div></div>
-</section>
-
-<aside class="biglietto">
+<dialog id="finestra" aria-labelledby="tModulo">
 <form id="modulo">
-<h2>La tua richiesta</h2>
-<p><span data-t="titolo"></span><br><span data-t="quando"></span></p>
-<div class="riga"></div>
-<p id="conta" aria-live="polite"></p>
-<div class="chips" id="chips"></div>
-<label for="nome">Nome e cognome<input id="nome" autocomplete="name" maxlength="80"></label>
+<h2 id="tModulo">Conferma la richiesta</h2>
+<p class="grande" id="riepilogo"></p>
+<p id="totale"></p>
+<label for="nome">Nome e cognome<input id="nome" autocomplete="name" minlength="2" maxlength="80" required></label>
+<label for="telefono">Telefono WhatsApp<input id="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
 <p class="errore" id="errore" role="alert" hidden></p>
-<button class="primario" id="invia" disabled>Scegli un posto</button>
-<p class="nota">Usiamo i tuoi dati solo per la prenotazione. <a href="#privacy">Leggi l'informativa privacy</a></p>
+<button class="primario" id="invia">Prenota e invia su WhatsApp</button>
+<button class="secondario" type="button" id="indietro">Cambia posti</button>
+<p class="nota">Usiamo i dati solo per la prenotazione. <a href="#privacy" id="linkPrivacy">Informativa privacy</a></p>
 </form>
-<div id="fatto" tabindex="-1" hidden>
-<h2>Posti bloccati</h2>
+<div id="fatto" hidden>
+<h2>Posti bloccati per te</h2>
 <p class="grande" id="presi"></p>
-<p>Codice richiesta: <b id="codice"></b></p>
-<p>Ora invia il messaggio su WhatsApp. I posti restano in attesa finché la compagnia non conferma.</p>
-<a class="primario" id="wa" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
-<button class="secondario" type="button" id="altra">Nuova richiesta</button>
+<p>Ultimo passo: invia il messaggio su WhatsApp. La compagnia ti risponde in chat con la conferma.</p>
+<a class="primario" id="wa" href="#">Apri WhatsApp</a>
+<button class="secondario" type="button" id="chiudi">Torna alla mappa</button>
 </div>
-</aside>
-</div></main>
-
-<section class="passi"><div class="wrap">
-<div><h3>Scegli</h3><p>Tocca sulla mappa una o più poltrone libere, fino a 10.</p></div>
-<div><h3>Invia</h3><p>WhatsApp si apre con il messaggio già scritto.</p></div>
-<div><h3>Attendi la conferma</h3><p>La compagnia ti risponde in chat e il posto è tuo.</p></div>
-</div></section>
-<footer><div class="wrap"><span>Scacciapensieri</span><span data-t="luogo"></span><a href="#privacy">Privacy</a></div></footer>
-</div>
+</dialog>
 
 <div id="privacy" class="gest" hidden>
 <header><div class="wrap stretto"><h1>Informativa privacy</h1><p>Articolo 13 del Regolamento (UE) 2016/679. Aggiornata al 26 dicembre 2026</p></div></header>
@@ -110,10 +96,10 @@
 <h2>Chi tratta i tuoi dati</h2>
 <p><span id="titolare"></span>, per la compagnia teatrale Scacciapensieri. Per qualsiasi richiesta scrivi a <span id="mailPrivacy"></span>.</p>
 <h2>Quali dati</h2>
-<ul><li>Nome e cognome, posti scelti, codice, stato e data della richiesta.</li><li>Numero di telefono, profilo e messaggi, se ci scrivi su WhatsApp.</li><li>Dati tecnici di navigazione, come l'indirizzo IP, registrati dai fornitori del sito.</li></ul>
+<ul><li>Nome e cognome, numero di telefono, posti scelti, codice, stato e data della richiesta.</li><li>Profilo e messaggi, quando ci scriviamo su WhatsApp.</li><li>Dati tecnici di navigazione, come l'indirizzo IP, registrati dai fornitori del sito.</li></ul>
 <h2>Perché e su quale base</h2>
 <p>Usiamo i dati solo per ricevere, confermare e gestire la prenotazione che ci chiedi (articolo 6, paragrafo 1, lettera b). I dati tecnici servono al funzionamento e alla sicurezza del sito, nostro legittimo interesse (lettera f).</p>
-<p>Non li usiamo per pubblicità e non prendiamo decisioni automatizzate. Senza il nome non possiamo registrare la prenotazione.</p>
+<p>Non li usiamo per pubblicità e non prendiamo decisioni automatizzate. Senza nome e telefono non possiamo registrare la prenotazione.</p>
 <h2>Chi li riceve</h2>
 <ul><li>Le persone della compagnia che gestiscono le prenotazioni.</li><li>Supabase, che ospita il database.</li><li>GitHub, che ospita il sito e registra l'indirizzo IP dei visitatori.</li><li>WhatsApp, quando invii il messaggio, secondo la propria informativa.</li></ul>
 <p>Non pubblichiamo i nomi: la mappa mostra solo i posti. Questi fornitori possono trattare dati anche fuori dall'Unione europea, con le garanzie previste dai loro accordi e dal Regolamento.</p>
@@ -122,12 +108,12 @@
 <h2>I tuoi diritti</h2>
 <p>Puoi chiederci di accedere ai dati, correggerli, cancellarli, limitarne l'uso o riceverli in formato leggibile, e puoi opporti ai trattamenti basati sul legittimo interesse. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
 <h2>Cookie</h2>
-<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Il browser conserva solo i dati tecnici per l'accesso della compagnia o per la demo.</p>
-<div class="fine"><a class="secondario" href="#posti">Torna alla prenotazione</a></div>
+<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Il browser conserva solo i dati tecnici per l'accesso della compagnia.</p>
+<div class="fine"><a class="secondario" href="#">Torna alla prenotazione</a></div>
 </div>
 </div>
-<script src="config.js"></script>
-<script src="comune.js"></script>
-<script src="sito.js"></script>
+<script src="config.js?v=3"></script>
+<script src="comune.js?v=3"></script>
+<script src="sito.js?v=3"></script>
 </body>
 </html>
