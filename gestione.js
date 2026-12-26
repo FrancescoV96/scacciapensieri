@@ -1,6 +1,6 @@
 {
 let richieste = [], info = {}, filtro = 'attesa', primo = true;
-const CAMPI = ['titolo', 'giorno', 'ora', 'teatro', 'indirizzo', 'prezzo', 'whatsapp', 'titolare', 'emailPrivacy'];
+const CAMPI = ['titolo', 'giorno', 'ora', 'teatro', 'indirizzo', 'whatsapp', 'titolare', 'emailPrivacy'];
 const avviso = (t) => { $('avviso').textContent = t || ''; $('avviso').hidden = !t; };
 const spiega = (e) => ({ NON_AUTORIZZATO: 'Questa email non può approvare le prenotazioni.', SESSIONE_SCADUTA: 'Accesso scaduto: entra di nuovo.', NON_COLLEGATO: 'Il sito non è ancora collegato al database.', DATI_NON_VALIDI: 'Controlla i dati dello spettacolo.' }[e.message] || 'Operazione non riuscita. Controlla la connessione e riprova.');
 const vista = () => {
@@ -20,7 +20,7 @@ const carica = async () => {
   if (!sessione) return vista();
   try {
     [richieste, info] = await Promise.all([dati.lista(), dati.info()]);
-    if (primo || !$('dettagli').open) { CAMPI.forEach((k) => { $(k).value = k === 'prezzo' && info.prezzo ? Number(info.prezzo).toFixed(2).replace('.', ',') : k === 'whatsapp' && info.whatsapp ? '+' + info.whatsapp : info[k] ?? ''; sbaglio(k); }); if (primo) $('dettagli').open = !info.aperte; primo = false; }
+    if (primo || !$('dettagli').open) { CAMPI.forEach((k) => { $(k).value = k === 'whatsapp' && info.whatsapp ? '+' + info.whatsapp : info[k] ?? ''; sbaglio(k); }); if (primo) $('dettagli').open = !info.aperte; primo = false; }
   } catch (e) { avviso(spiega(e)); if (e.message === 'NON_AUTORIZZATO') tieni(null); }
   vista();
 };
@@ -50,7 +50,6 @@ const REGOLE = {
   titolo: (v) => !v && 'Scrivi il titolo.',
   giorno: (v) => !v ? 'Scegli la data.' : v < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }) && 'La data è già passata.',
   ora: (v) => !v && 'Scegli l\'ora.',
-  prezzo: (v) => v && !/^\d{1,4}([.,]\d{1,2})?$/.test(v) && 'Scrivi solo il numero, per esempio 8 oppure 8,50.',
   teatro: (v) => !v && 'Scrivi il nome del teatro.',
   whatsapp: (v) => !/^\d{11,15}$/.test(numero(v)) && 'Il numero non è completo. Esempio: 333 1234567.',
   titolare: (v) => v.length < 3 && 'Scrivi nome e cognome.',
@@ -62,7 +61,7 @@ $('spettacolo').onsubmit = async (e) => {
   const d = Object.fromEntries(CAMPI.map((k) => [k, $(k).value.trim()]));
   const errati = Object.keys(REGOLE).filter((k) => { const t = REGOLE[k](d[k]); sbaglio(k, t); return t; });
   if (errati.length) { const p = CAMPI.find((k) => errati.includes(k)); $(p).focus(); return; }
-  d.whatsapp = numero(d.whatsapp); d.prezzo = d.prezzo.replace(',', '.');
+  d.whatsapp = numero(d.whatsapp);
   $('salva').disabled = true;
   if (await esegui(() => dati.salva(d))) {
     $('dettagli').open = false; scrollTo(0, 0);
