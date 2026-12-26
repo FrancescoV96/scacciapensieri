@@ -85,7 +85,7 @@ const aggiorna = async () => {
     if (invio) return;
     info = i; occupati = Object.fromEntries(m.map((p) => [p.posto, p.stato]));
     $('titolo').textContent = i.titolo || ''; $('dove').textContent = [quando(i), i.teatro, i.indirizzo].filter(Boolean).join(', ');
-    $('titolare').textContent = i.titolare || 'La compagnia'; $('mailPrivacy').textContent = i.emailPrivacy || '';
+    $('titolare').textContent = i.titolare || 'chi gestisce la compagnia'; $('mailPrivacy').textContent = i.emailPrivacy || '';
     if (mia && (passo === 'fatto' || passo === 'avviso') && await mostraMia()) { caricato = true; return; }
     if (!i.aperte) avviso('Prenotazioni chiuse', i.giorno ? 'Lo spettacolo è già andato in scena. Torna a trovarci per il prossimo.' : 'Il prossimo spettacolo non è ancora in vendita. Torna a trovarci presto.');
     else if (!liberi()) avviso('Tutto esaurito', 'Non ci sono più posti liberi per questo spettacolo.');
