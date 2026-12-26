@@ -37,6 +37,7 @@ const dati = {
   info: () => chiama('/rest/v1/rpc/teatro_info', {}),
   mappa: () => chiama('/rest/v1/rpc/teatro_mappa', {}),
   prenota: (p_nome, p_telefono, p_posti) => chiama('/rest/v1/rpc/teatro_prenota', { p_nome, p_telefono, p_posti }),
+  stato: (p_codice, p_telefono) => chiama('/rest/v1/rpc/teatro_stato', { p_codice, p_telefono }),
   lista: () => riservata('teatro_lista'),
   decidi: (p_id, p_stato) => riservata('teatro_decidi', { p_id, p_stato }),
   salva: (p_dati) => riservata('teatro_salva', { p_dati }),

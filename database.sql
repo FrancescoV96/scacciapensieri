@@ -85,6 +85,12 @@ exception when unique_violation then
   raise exception 'POSTI_OCCUPATI';
 end $$;
 
+-- Pubblica: stato della propria richiesta, solo con codice e telefono giusti.
+create or replace function teatro_stato(p_codice text, p_telefono text) returns text
+language sql stable security definer set search_path = public as $$
+  select stato from teatro_richieste where codice = p_codice and telefono = p_telefono;
+$$;
+
 -- Riservate alla compagnia.
 create or replace function teatro_lista() returns setof teatro_richieste
 language plpgsql stable security definer set search_path = public as $$
@@ -131,10 +137,10 @@ language sql security definer set search_path = public as $$
   where (select giorno from teatro_spettacolo) + 30 < (now() at time zone 'Europe/Rome')::date;
 $$;
 
-revoke execute on function teatro_controlla_admin(), teatro_aperte(), teatro_info(), teatro_mappa(),
+revoke execute on function teatro_controlla_admin(), teatro_aperte(), teatro_info(), teatro_mappa(), teatro_stato(text, text),
   teatro_prenota(text, text, text[]), teatro_lista(), teatro_decidi(uuid, text), teatro_salva(jsonb),
   teatro_svuota(), teatro_pulizia() from public, anon, authenticated;
-grant execute on function teatro_info(), teatro_mappa(), teatro_prenota(text, text, text[]) to anon, authenticated;
+grant execute on function teatro_info(), teatro_mappa(), teatro_stato(text, text), teatro_prenota(text, text, text[]) to anon, authenticated;
 grant execute on function teatro_lista(), teatro_decidi(uuid, text), teatro_salva(jsonb), teatro_svuota() to authenticated;
 
 -- Esegue la pulizia ogni notte.

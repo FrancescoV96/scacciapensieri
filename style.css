@@ -31,7 +31,7 @@ input{height:48px;width:100%;padding:0 14px;border:1px solid #7a4a2a;border-radi
 .errore{color:#9c0f1f;font-weight:700}
 .nota{font-size:16px}
 .grande{font-size:26px;font-weight:700;color:var(--velluto)}
-dialog :focus-visible,.gest :focus-visible{outline-color:var(--ink)}
+.foglio :focus-visible,.barra :focus-visible,.gest :focus-visible{outline-color:var(--ink)}
 
 .gest{background:var(--carta);color:var(--ink);min-height:100vh}
 .gest header{background:var(--velluto);color:var(--luce);border-bottom:8px solid #e9b95a}
@@ -59,7 +59,7 @@ dialog :focus-visible,.gest :focus-visible{outline-color:var(--ink)}
 .testo p,.testo li{max-width:68ch;overflow-wrap:anywhere}
 .testo ul{margin:0;padding-left:22px}
 .biglietto .nota a{color:var(--velluto)}
-.gest,dialog{color-scheme:light}
+.gest,.foglio{color-scheme:light}
 
 .scena{position:relative;height:clamp(330px,44vw,470px);overflow:hidden;display:flex;justify-content:center;align-items:flex-end;border-bottom:8px solid #e9b95a}
 .titolo{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 76px 26px;max-width:860px}
@@ -69,7 +69,6 @@ dialog :focus-visible,.gest :focus-visible{outline-color:var(--ink)}
 .titolo h2:empty,#dove:empty{display:none}
 .sala{background:var(--platea);padding:28px 6px 120px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .sala h2{font-size:clamp(27px,4vw,38px)}
-#stato{font-weight:700;color:var(--oro);padding:0 12px}
 .legenda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:16px}
 .legenda span{display:flex;align-items:center;gap:6px}
 .legenda i{width:20px;height:20px;border-radius:7px 7px 3px 3px}
@@ -86,11 +85,6 @@ dialog :focus-visible,.gest :focus-visible{outline-color:var(--ink)}
 .barra div{display:flex;flex-direction:column;line-height:1.25}
 .barra span{overflow-wrap:anywhere}
 .barra .primario{flex:none;padding-inline:26px}
-dialog{width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:8px;padding:24px 22px;background:var(--carta);color:var(--ink)}
-dialog::backdrop{background:#16040acc}
-dialog form,#fatto{display:flex;flex-direction:column;gap:14px}
-dialog h2{color:var(--ink);font-size:30px}
-dialog a:not(.primario){color:var(--velluto)}
 body>#sito>footer{padding:20px;text-align:center;padding-bottom:100px;margin-top:0}
 details{margin-top:28px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 summary{padding:16px 0;font-weight:700;font-size:21px;cursor:pointer}
@@ -100,3 +94,37 @@ summary{padding:16px 0;font-weight:700;font-size:21px;cursor:pointer}
 .gest .corpo h2,.gest .corpo h3{color:var(--ink)}
 .scena ellipse{opacity:.16}
 @media(max-width:699px){.titolo svg{display:none}}
+
+.sala{min-height:calc(100dvh - 330px)}
+.sala section{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sala h2:focus{outline:0}
+.sala section>p{padding:0 14px;max-width:44ch}
+.compatto .scena{height:auto;border-bottom-width:4px}
+.compatto .scena>svg,.compatto .titolo>p:first-of-type,.compatto #dove{display:none}
+.compatto .titolo{padding:12px 16px;gap:0}
+.compatto .titolo h1{font-size:24px}.compatto .titolo h2{font-size:18px;margin:2px 0 0}
+.compatto .sala{padding-top:16px}
+.tappe{list-style:none;display:flex;gap:6px;margin:0 0 6px;padding:0 10px;width:100%;max-width:520px}
+.tappe li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;color:#d9b3a6}
+.tappe b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;line-height:1}
+.tappe .ora{color:var(--oro);font-weight:700}.tappe .ora b{background:var(--oro);color:var(--ink);border-color:var(--oro)}
+.tappe .fatta b{background:var(--velluto);color:var(--luce);border-color:var(--velluto)}
+.conta{display:flex;align-items:center;gap:26px;margin:8px 0}
+.conta button{width:68px;height:68px;border-radius:50%;border:2px solid var(--oro);background:transparent;color:var(--oro);font-size:36px;line-height:1}
+.conta button:disabled{opacity:.35}
+.conta output{font:700 84px/1 'Bodoni Moda',Didot,serif;color:var(--luce);min-width:1.3em}
+.guida{font-weight:700;color:var(--oro);min-height:2.9em;display:flex;align-items:center;justify-content:center}
+.aiuti{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.aiuti button{min-height:44px;padding:0 16px;border:1px solid var(--oro);border-radius:4px;background:transparent;color:var(--luce);font-weight:700;font-size:17px}
+.scorri{width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:22px}
+.scorri .platea{margin-inline:auto}
+.platea.grande{width:720px}
+.platea.grande .fila{height:46px}.platea.grande .posto{height:46px;font-size:18px}
+.platea.grande .fila b:first-child{position:sticky;left:0;z-index:1;background:var(--platea);line-height:54px;flex-basis:24px}
+.foglio{width:calc(100% - 20px);max-width:480px;background:var(--carta);color:var(--ink);border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.foglio a:not(.primario){color:var(--velluto)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+dt{color:#6b3a2c}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.elenco{margin:0;padding-left:22px}
+.barra{justify-content:center}.barra .primario{flex:1;max-width:420px}.barra .secondario{flex:none}
+.barra .primario:disabled{background:#d9c39a}

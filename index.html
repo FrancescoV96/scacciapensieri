@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scacciapensieri, prenota il tuo posto</title>
 <meta name="description" content="Scegli il tuo posto a teatro e prenota con la compagnia Scacciapensieri.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div id="sito">
@@ -60,35 +60,59 @@
 </div>
 </header>
 <main class="sala">
-<h2>Tocca i posti che vuoi</h2>
-<p id="stato" role="status">Carico i posti...</p>
-<div class="legenda"><span><i class="libero"></i>Libero</span><span><i class="scelto"></i>Scelto</span><span><i class="attesa"></i>In attesa</span><span><i class="confermata"></i>Occupato</span></div>
-<div class="platea" id="platea"><div class="palco">Palco</div></div>
+<ol class="tappe" id="tappe" aria-label="Passaggi" hidden><li><b>1</b>Quanti</li><li><b>2</b>Posti</li><li><b>3</b>Dati</li><li><b>4</b>Invio</li></ol>
+
+<section id="s-avviso"><h2 tabindex="-1" id="tAvviso">Un momento...</h2><p id="pAvviso">Sto caricando i posti.</p><button class="primario" type="button" id="riprova" hidden>Riprova</button></section>
+
+<section id="s-quanti" hidden>
+<h2 tabindex="-1">Quanti posti ti servono?</h2>
+<div class="conta"><button type="button" id="meno" aria-label="Un posto in meno">−</button><output id="quanti" aria-live="polite">2</output><button type="button" id="piu" aria-label="Un posto in più">+</button></div>
+<p id="liberi"></p>
+</section>
+
+<section id="s-posti" hidden>
+<h2 tabindex="-1" id="tPosti"></h2>
+<p class="guida" id="guida" role="status"></p>
+<div class="aiuti"><button type="button" id="auto">Scegli tu per me</button><button type="button" id="zoom" aria-pressed="false">Ingrandisci la mappa</button></div>
+<div class="legenda"><span><i class="libero"></i>Libero</span><span><i class="scelto"></i>Tuo</span><span><i class="attesa"></i>In attesa</span><span><i class="confermata"></i>Occupato</span></div>
+<div class="scorri" id="scorri"><div class="platea" id="platea"><div class="palco">Palco</div></div></div>
+</section>
+
+<section id="s-dati" hidden>
+<h2 tabindex="-1">A chi intestiamo i posti?</h2>
+<form class="foglio" id="modulo" novalidate>
+<label for="nome">Nome e cognome<input id="nome" autocomplete="name" maxlength="80" aria-describedby="eNome"></label>
+<p class="errore" id="eNome" role="alert" hidden></p>
+<label for="telefono">Il tuo numero WhatsApp<input id="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="333 1234567" aria-describedby="eTel"></label>
+<p class="errore" id="eTel" role="alert" hidden></p>
+<p class="nota">Ti serve per ricevere la conferma. Usiamo i dati solo per la prenotazione: <a href="#privacy">informativa privacy</a>.</p>
+</form>
+</section>
+
+<section id="s-invio" hidden>
+<h2 tabindex="-1">Controlla e invia</h2>
+<div class="foglio">
+<dl id="riepilogo"></dl>
+<div class="riga"></div>
+<b>Cosa succede ora</b>
+<ol class="elenco"><li>Blocchiamo i posti a tuo nome.</li><li>Si apre WhatsApp con il messaggio già scritto: <b>tu premi invio</b>.</li><li>La compagnia ti risponde con la conferma.</li></ol>
+<p class="errore" id="errore" role="alert" hidden></p>
+</div>
+</section>
+
+<section id="s-fatto" hidden>
+<h2 tabindex="-1" id="tFatto"></h2>
+<div class="foglio">
+<p id="pFatto" role="status"></p>
+<a class="primario" id="wa" href="#"></a>
+<dl id="ricevuta"></dl>
+<button class="secondario" type="button" id="altra">Prenota altri posti</button>
+</div>
+</section>
 </main>
 <footer><a href="#privacy">Informativa privacy</a></footer>
-<div class="barra" id="barra" hidden><div><b id="conta"></b><span id="elencoPosti"></span></div><button class="primario" type="button" id="continua">Continua</button></div>
+<div class="barra" id="barra" hidden><button class="secondario" type="button" id="indietro">Indietro</button><button class="primario" type="button" id="avanti"></button></div>
 </div>
-
-<dialog id="finestra" aria-labelledby="tModulo">
-<form id="modulo">
-<h2 id="tModulo">Conferma la richiesta</h2>
-<p class="grande" id="riepilogo"></p>
-<p id="totale"></p>
-<label for="nome">Nome e cognome<input id="nome" autocomplete="name" minlength="2" maxlength="80" required></label>
-<label for="telefono">Telefono WhatsApp<input id="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
-<p class="errore" id="errore" role="alert" hidden></p>
-<button class="primario" id="invia">Prenota e invia su WhatsApp</button>
-<button class="secondario" type="button" id="indietro">Cambia posti</button>
-<p class="nota">Usiamo i dati solo per la prenotazione. <a href="#privacy" id="linkPrivacy">Informativa privacy</a></p>
-</form>
-<div id="fatto" hidden>
-<h2>Posti bloccati per te</h2>
-<p class="grande" id="presi"></p>
-<p>Ultimo passo: invia il messaggio su WhatsApp. La compagnia ti risponde in chat con la conferma.</p>
-<a class="primario" id="wa" href="#">Apri WhatsApp</a>
-<button class="secondario" type="button" id="chiudi">Torna alla mappa</button>
-</div>
-</dialog>
 
 <div id="privacy" class="gest" hidden>
 <header><div class="wrap stretto"><h1>Informativa privacy</h1><p>Articolo 13 del Regolamento (UE) 2016/679. Aggiornata al 26 dicembre 2026</p></div></header>
@@ -108,12 +132,12 @@
 <h2>I tuoi diritti</h2>
 <p>Puoi chiederci di accedere ai dati, correggerli, cancellarli, limitarne l'uso o riceverli in formato leggibile, e puoi opporti ai trattamenti basati sul legittimo interesse. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
 <h2>Cookie</h2>
-<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Il browser conserva solo i dati tecnici per l'accesso della compagnia.</p>
-<div class="fine"><a class="secondario" href="#">Torna alla prenotazione</a></div>
+<p>Questo sito non usa cookie di profilazione né strumenti di statistica. Il browser conserva sul tuo dispositivo solo l'ultima prenotazione, per mostrartene lo stato, e i dati tecnici per l'accesso della compagnia.</p>
+<div class="fine"><a class="secondario" href="#" id="tornaPrivacy">Torna alla prenotazione</a></div>
 </div>
 </div>
-<script src="config.js?v=4"></script>
-<script src="comune.js?v=4"></script>
-<script src="sito.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="comune.js?v=5"></script>
+<script src="sito.js?v=5"></script>
 </body>
 </html>
