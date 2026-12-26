@@ -12,6 +12,7 @@ const vista = () => {
   document.querySelectorAll('.stati button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === filtro));
   const viste = richieste.filter((r) => r.stato === filtro);
   $('elenco').replaceChildren(...(viste.length ? viste.map(scheda) : [crea('p', filtro === 'attesa' ? 'Nessuna richiesta da approvare.' : 'Nessuna richiesta qui.', 'scheda')]));
+  $('salva').textContent = info.aperte ? 'Salva le modifiche' : 'Salva e apri le prenotazioni';
   const f = info.giorno && new Date(info.giorno + 'T12:00'); if (f) f.setDate(f.getDate() + 31);
   $('scadenza').textContent = f ? `Le prenotazioni si chiudono dopo lo spettacolo. Nomi e telefoni si cancellano da soli il ${f.toLocaleDateString('it-IT')}.` : '';
 };
@@ -19,7 +20,7 @@ const carica = async () => {
   if (!sessione) return vista();
   try {
     [richieste, info] = await Promise.all([dati.lista(), dati.info()]);
-    if (primo || !$('dettagli').open) { CAMPI.forEach((k) => { $(k).value = info[k] ?? ''; }); if (primo) $('dettagli').open = !info.aperte; primo = false; }
+    if (primo || !$('dettagli').open) { CAMPI.forEach((k) => { $(k).value = k === 'prezzo' && info.prezzo ? Number(info.prezzo).toFixed(2).replace('.', ',') : k === 'whatsapp' && info.whatsapp ? '+' + info.whatsapp : info[k] ?? ''; sbaglio(k); }); if (primo) $('dettagli').open = !info.aperte; primo = false; }
   } catch (e) { avviso(spiega(e)); if (e.message === 'NON_AUTORIZZATO') tieni(null); }
   vista();
 };
@@ -44,10 +45,31 @@ $('login').onsubmit = async (e) => {
   try { await dati.entra($('email').value.trim(), $('password').value); $('password').value = ''; avviso(''); primo = true; await carica(); }
   catch (x) { avviso(x.status === 400 ? 'Email o password non corretti.' : spiega(x)); }
 };
+const sbaglio = (k, t) => { $('e-' + k).textContent = t || ''; $('e-' + k).hidden = !t; $(k).setAttribute('aria-invalid', !!t); };
+const REGOLE = {
+  titolo: (v) => !v && 'Scrivi il titolo.',
+  giorno: (v) => !v ? 'Scegli la data.' : v < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }) && 'La data è già passata.',
+  ora: (v) => !v && 'Scegli l\'ora.',
+  prezzo: (v) => v && !/^\d{1,4}([.,]\d{1,2})?$/.test(v) && 'Scrivi solo il numero, per esempio 8 oppure 8,50.',
+  teatro: (v) => !v && 'Scrivi il nome del teatro.',
+  whatsapp: (v) => !/^\d{11,15}$/.test(numero(v)) && 'Il numero non è completo. Esempio: 333 1234567.',
+  titolare: (v) => v.length < 3 && 'Scrivi nome e cognome.',
+  emailPrivacy: (v) => !/^\S+@\S+\.\S{2,}$/.test(v) && 'L\'email non è completa.'
+};
+CAMPI.forEach((k) => { $(k).oninput = () => sbaglio(k); });
 $('spettacolo').onsubmit = async (e) => {
   e.preventDefault();
-  const d = Object.fromEntries(CAMPI.map((k) => [k, $(k).value.trim()])); d.whatsapp = numero(d.whatsapp);
-  if (await esegui(() => dati.salva(d))) { $('dettagli').open = false; scrollTo(0, 0); }
+  const d = Object.fromEntries(CAMPI.map((k) => [k, $(k).value.trim()]));
+  const errati = Object.keys(REGOLE).filter((k) => { const t = REGOLE[k](d[k]); sbaglio(k, t); return t; });
+  if (errati.length) { const p = CAMPI.find((k) => errati.includes(k)); $(p).focus(); return; }
+  d.whatsapp = numero(d.whatsapp); d.prezzo = d.prezzo.replace(',', '.');
+  $('salva').disabled = true;
+  if (await esegui(() => dati.salva(d))) {
+    $('dettagli').open = false; scrollTo(0, 0);
+    $('ok').textContent = 'Dati salvati. Il sito degli utenti è aggiornato.'; $('ok').hidden = false;
+    setTimeout(() => { $('ok').hidden = true; }, 6000);
+  }
+  $('salva').disabled = false;
 };
 $('esci').onclick = () => { tieni(null); richieste = []; vista(); };
 $('svuota').onclick = () => { $('conferma').hidden = false; };
