@@ -148,3 +148,7 @@ legend{font:700 24px/1.2 'Bodoni Moda',Didot,serif;padding:0;margin-bottom:14px}
 .compatto .logo{display:none}
 @media(max-width:699px){.scena{height:404px}}
 .gest header .logo{display:block;border-radius:22%;margin-bottom:12px}
+
+/* Tocchi ravvicinati: niente zoom col doppio tocco sui comandi. Con due dita si ingrandisce sempre */
+button,a,label,summary,.conta,.aiuti,.platea,.barra,.stati{touch-action:manipulation}
+button,.conta,.platea{-webkit-user-select:none;user-select:none}
